@@ -4,9 +4,9 @@
 # This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
 
 # Website name (set in params.yaml under hugoblox.branding.name)
-title: ''
+title: 'Peter Charlton'
 # Website URL
-baseURL: 'https://example.com/'
+baseURL: 'https://peterhcharlton.github.io/'
 
 ############################
 ## LANGUAGE
@@ -60,6 +60,15 @@ markup:
   highlight:
     lineNos: false
 security:
+  exec:
+    allow:
+      - '^(dart-)?sass$'
+      - '^go$'
+      - '^git$'
+      - '^node$'
+      - '^npx$'
+      - '^postcss$'
+      - '^tailwindcss$'
   _merge: deep
 sitemap:
   _merge: deep

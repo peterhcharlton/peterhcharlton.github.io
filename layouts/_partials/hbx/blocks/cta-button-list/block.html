@@ -1,0 +1,69 @@
+{{/* Hugo Blox: Buttons */}}
+{{/* Documentation: https://hugoblox.com/blocks/ */}}
+{{/* License: https://github.com/HugoBlox/kit/blob/main/LICENSE.md */}}
+
+{{/* Initialise */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+
+<div class="flex items-center flex-col mx-auto w-full justify-center mt-4 px-8 pb-5">
+
+{{ $buttons_raw := index $content "buttons" }}
+{{ $buttons := slice }}
+{{ if reflect.IsSlice $buttons_raw }}
+  {{ $buttons = $buttons_raw }}
+{{ else if and $buttons_raw (reflect.IsMap $buttons_raw) }}
+  {{ $buttons = slice $buttons_raw }}
+{{ else if eq (printf "%T" $buttons_raw) "string" }}
+  {{ $buttons = slice (dict "url" $buttons_raw) }}
+{{ end }}
+
+{{ range $index, $item := $buttons }}
+  {{ $text := "" }}
+  {{ $url := "" }}
+  {{ $icon := "" }}
+  {{ $new_tab := false }}
+  {{ if reflect.IsMap $item }}
+    {{ $text_raw := index $item "text" | default (index $item "label") | default (index $item "name") }}
+    {{ if ne $text_raw nil }}{{ $text = strings.TrimSpace (printf "%v" $text_raw) }}{{ end }}
+    {{ $url_raw := index $item "url" | default (index $item "link") }}
+    {{ if eq (printf "%T" $url_raw) "string" }}{{ $url = strings.TrimSpace $url_raw }}{{ end }}
+    {{ $icon_raw := index $item "icon" }}
+    {{ if eq (printf "%T" $icon_raw) "string" }}{{ $icon = $icon_raw }}{{ end }}
+    {{ $new_tab = partial "functions/coerce_bool" (dict "value" (index $item "new_tab") "default" false) }}
+  {{ else if eq (printf "%T" $item) "string" }}
+    {{ $url = strings.TrimSpace $item }}
+  {{ end }}
+  {{ if and (not $text) $url }}
+    {{ $text = $url }}
+  {{ end }}
+  {{ if $url }}
+    {{ $link := $url }}
+    {{ $target := "" }}
+    {{ $scheme := (urls.Parse $link).Scheme }}
+    {{ if not $scheme }}
+      {{ if not (hasPrefix $link "#") }}
+        {{ $link = $link | relLangURL }}
+      {{ end }}
+      {{ if eq (path.Ext $link) ".pdf" }}
+        {{ $new_tab = true }}
+      {{ end }}
+    {{ else if in (slice "http" "https") $scheme }}
+      {{ $new_tab = true }}
+    {{ end }}
+    {{ if $new_tab }}
+      {{ $target = "target=\"_blank\" rel=\"noopener noreferrer\"" }}
+    {{ end }}
+    <a href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }} role="button"
+       class="inline-flex items-center gap-2 font-medium no-underline transition-all duration-300 ease-out transform-gpu focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-zinc-900 bg-gradient-to-br from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 active:from-primary-700 active:to-primary-800 text-white shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.98] focus:ring-primary-500/50 px-4 py-2 text-base rounded-lg mb-3">
+      {{ with $icon }}
+        {{ partial "functions/get_icon" (dict "name" . "attributes" "class=\"w-4 h-4\"") }}
+      {{ end }}
+      <span>{{ $text | markdownify | emojify }}</span>
+    </a>
+  {{ end }}
+{{ end }}
+
+</div>

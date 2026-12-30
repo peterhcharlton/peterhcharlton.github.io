@@ -1,0 +1,79 @@
+{{ define "main" }}
+
+{{ .Store.Set "has_alpine" true }}
+
+<div class="max-w-prose mx-auto flex justify-center">
+  <article class="prose prose-slate lg:prose-xl dark:prose-invert">
+    <h1 class="lg:text-6xl">{{ .Title }}</h1>
+    {{ .Content }}
+  </article>
+</div>
+
+{{ $view := .Params.view | default "citation" }}
+{{ $block := . }}
+{{ $pages := .Pages.ByDate.Reverse }}
+
+{{ $config := dict
+  "columns" (.Params.columns | default 2)
+  "len" (len $pages)
+  "fill_image" (partial "functions/coerce_bool" (dict "value" .Params.fill_image "default" false))
+  "show_date" (.Params.show_date | default true)
+  "show_read_time" (.Params.show_read_time | default true)
+  "show_read_more" (.Params.show_read_more | default true)
+}}
+
+<div class="flex flex-col items-center" x-data="publicationSearch()">
+  <div class="mt-8 container max-w-3xl w-full">
+    <label for="publication-search" class="sr-only">Search publications</label>
+    <input
+      id="publication-search"
+      type="search"
+      x-model="query"
+      placeholder="Search publications..."
+      class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/40 dark:border-white/15 dark:bg-white/5 dark:text-white"
+    />
+    <p class="mt-2 text-sm text-gray-500 dark:text-gray-400" x-show="query.trim().length > 0">
+      Showing <span x-text="visibleCount"></span> of {{ len $pages }} publications
+    </p>
+  </div>
+
+  {{ partial "functions/render_view" (dict "fragment" "start" "page" $block "item" . "view" $view "config" $config) }}
+
+  {{ range $index, $item := $pages }}
+    {{ $pub := partial "functions/resolve_publication.html" $item }}
+    {{ $haystack := slice $item.Title (delimit $item.Params.authors " ") ($pub.display | default "") ($pub.display_short | default "") }}
+    {{ $search_text := delimit $haystack " " | htmlUnescape | plainify | lower }}
+    <div class="pub-search-item" data-search="{{ $search_text }}" x-show="matches($el.dataset.search)">
+      {{ partial "functions/render_view" (dict "page" $item "item" $item "view" $view "index" $index "config" $config) }}
+    </div>
+  {{ end }}
+
+  {{ partial "functions/render_view" (dict "fragment" "end" "page" $block "item" . "view" $view) }}
+
+  <p class="mt-8 text-gray-500 dark:text-gray-400" x-show="query.trim().length > 0 && visibleCount === 0">
+    No publications match that search.
+  </p>
+</div>
+
+<script>
+  function publicationSearch() {
+    return {
+      query: '',
+      visibleCount: {{ len $pages }},
+      matches(text) {
+        const q = this.query.trim().toLowerCase();
+        if (!q) return true;
+        return (text || '').includes(q);
+      },
+      init() {
+        this.$watch('query', () => {
+          this.visibleCount = [...this.$el.querySelectorAll('.pub-search-item')].filter((el) =>
+            this.matches(el.dataset.search)
+          ).length;
+        });
+      }
+    };
+  }
+</script>
+
+{{ end }}

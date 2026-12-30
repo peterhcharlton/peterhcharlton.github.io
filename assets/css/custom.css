@@ -1,0 +1,50 @@
+/* Content links: blue, no default underline */
+.prose a {
+  color: var(--color-primary-600);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.prose a:hover {
+  color: var(--color-primary-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Keep button labels white on the primary background */
+.prose a[role="button"],
+.prose a[role="button"]:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.dark .prose a,
+.dark .prose-invert a {
+  color: var(--color-primary-400);
+}
+
+.dark .prose a:hover,
+.dark .prose-invert a:hover {
+  color: var(--color-primary-300);
+}
+
+.dark .prose a[role="button"],
+.dark .prose a[role="button"]:hover,
+.dark .prose-invert a[role="button"],
+.dark .prose-invert a[role="button"]:hover {
+  color: #fff;
+}
+
+/* Tighter project cards */
+#projects .p-8 {
+  padding: 1rem;
+}
+
+#projects .text-xl {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+#projects .aspect-\[16\/9\] {
+  aspect-ratio: 16 / 10;
+}

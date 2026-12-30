@@ -2,115 +2,121 @@ schema: hugoblox/author/v1
 slug: me
 is_owner: true
 name:
-  display: Dr. Alex Johnson
-  given: Alex
-  family: Johnson
-  alternate: ''  # Example: 王伟
-  pronunciation: ''  # Example: Wáng Wěi
-  pronouns: he/him
+  display: Peter Charlton
+  given: Peter
+  family: Charlton
+  alternate: ''
+  pronunciation: ''
+  pronouns: ''
 postnominals:
   - PhD
-  - MIEEE
 status:
-  icon: "☕️"
-role: Senior AI Research Scientist
+  icon: ''
+role: Director of Clinical Research
 bio: |
-  Alex Johnson is a Senior AI Research Scientist at Meta AI. His research
-  has been published in top conferences like NeurIPS and ICML, with over
-  10,000 citations. Alex is passionate about pushing the boundaries of AI
-  while ensuring ethical development.
+  Peter Charlton is Director of Clinical Research at OmniBuds, where he designs clinical studies and develops algorithms for cardiovascular sensing.
+  
+  Peter has over fifteen years of experience of research and engineering in physiological signal processing.
+  He previously worked as a Senior Research Scientist at Nokia Bell Labs, developing deep learning and signal processing algorithms for ECG analysis.
+  At the University of Cambridge, his research focused on using wearables for atrial fibrillation screening.
+  He holds a first-class M.Eng. from the University of Oxford and a Ph.D. from King’s College London.
 
 affiliations:
-  - name: Meta AI
-    url: https://ai.meta.com/
+  - name: OmniBuds
+    url: https://www.omnibuds.tech/
 
 links:
   - icon: at-symbol
-    url: mailto:alex.johnson@example.com
+    url: mailto:pete@oxon.org
     label: E-mail Me
-  - icon: brands/x
-    url: https://x.com/example
   - icon: brands/github
-    url: https://github.com/example
+    url: https://github.com/peterhcharlton
   - icon: brands/linkedin
-    url: https://www.linkedin.com/in/example/
+    url: https://www.linkedin.com/in/peterhcharlton/
   - icon: academicons/google-scholar
-    url: https://scholar.google.com/citations?user=example
-  - icon: academicons/orcid
-    url: https://orcid.org/0000-0002-1825-0097
+    url: https://scholar.google.co.uk/citations?user=BJjD81oAAAAJ&hl=en
 
 interests:
-  - Large Language Models
-  - Computer Vision
-  - Reinforcement Learning
-  - AI Ethics
 
 education:
-  - degree: PhD Computer Science
-    institution: Stanford University
-    start: 2015-09-01
-    end: 2019-06-30
-    summary: |
-      Thesis on scaling laws for neural language models. Published 5 papers in NeurIPS and ICML.
-    button:
-      text: Download dissertation
-      url: /resume.pdf
-      icon: hero/arrow-down-tray
-  - degree: MS Computer Science
-    institution: Carnegie Mellon University
-    start: 2013-09-01
-    end: 2015-05-31
-  - degree: BS Computer Science
-    institution: MIT
-    start: 2009-09-01
-    end: 2013-05-31
+  - degree: PhD in Bioinformatics
+    institution: Department of Biomedical Engineering, King's College London
+    start: 2013
+    end: 2017
+  - degree: MEng in Engineering Science
+    institution: University of Oxford
+    start: 2006
+    end: 2010
 
 experience:
-  - role: Senior AI Research Scientist
-    org: Meta AI
-    start: 2020-01-01
-    summary: |
-      Leading research on multimodal AI systems. Contributed to Llama 2 and other open-source models.
-    button:
-      text: View portfolio
-      url: /
-      icon: hero/arrow-down-tray
-  - role: AI Research Intern
-    org: OpenAI
-    start: 2019-06-01
-    end: 2019-12-31
-    summary: |
-      Worked on GPT-3 scaling. Co-authored paper on prompt engineering.
-
-skills:
-  - name: Technical Skills
-    items:
-      - label: Python
-        level: 5
-      - label: Machine Learning
-        level: 5
-      - label: Cloud Computing
-        level: 4
-  - name: Research & Communication
-    items:
-      - label: Academic Writing
-        level: 5
-      - label: Conference Presentations
-        level: 4
-      - label: Grant Proposals
-        level: 4
-
-languages:
-  - name: English
-    level: 5
-    label: Native
-  - name: Spanish
-    level: 4
-    label: Fluent
+  - role: Director of Clinical Research
+    org: OmniBuds
+    start: 2026-09-01
+  - role: Consultant
+    org: OmniBuds
+    start: 2026-01-01
+    end: 2026-08-31
+  - role: Senior Research Scientist
+    org: Nokia Bell Labs
+    start: 2025-03-20
+    end: 2025-12-31
+  - role: British Heart Foundation Research Fellow
+    org: Department of Public Health and Primary Care, University of Cambridge
+    start: 2020-02-24
+    end: 2025-03-19
+  - role: Research Associate
+    org: Department of Biomedical Engineering, King's College London
+    start: 2017-01-01
+    end: 2020-01-01
+  - role: Research Assistant
+    org: Faculty of Life Sciences and Medicine, King's College London
+    start: 2010-10-18
+    end: 2017-01-01
+  - role: Research Assistant
+    org: Advanced Manufacturing Research Centre, University of Sheffield
+    start: 2009-07-01
+    end: 2009-08-31
 
 awards:
+  - title: AJP-Heart and Circulatory Physiology 2024 Best Review Article Award
+    date: "2024-01-01"
+    icon: hero/trophy
+  - title: Martin Black Prize for the best paper published in Physiological Measurement in 2022
+    awarder: Physiological Measurement
+    date: "2023-01-01"
+    icon: hero/trophy
+  - title: Academic Early Career Award
+    awarder: Institute of Physics and Engineering in Medicine
+    date: "2021-01-01"
+    icon: hero/trophy
+  - title: IEEE Engineering in Medicine and Biology Prize Paper Award, 3rd Prize
+    awarder: IEEE EMBS
+    date: "2021-01-01"
+    icon: hero/trophy
   - title: Best Paper Award
-    awarder: NeurIPS
-    date: "2022-12-01"
-    summary: Awarded for groundbreaking work on efficient training of large models.
+    awarder: 5th International Electronic Conference on Sensors and Applications
+    date: "2018-01-01"
+    icon: hero/trophy
+  - title: Publons Peer Review Award for the top 1% of reviewers in their field
+    date: "2018-01-01"
+    icon: hero/trophy
+  - title: Best Early Career Researcher Award
+    awarder: BioMedEng18 Conference
+    date: "2018-01-01"
+    icon: hero/trophy
+  - title: Article featured as a Highlight of 2017 in Physiological Measurement
+    awarder: Physiological Measurement
+    date: "2018-01-01"
+    icon: hero/trophy
+  - title: Martin Black Prize for the best paper published in Physiological Measurement in 2016
+    awarder: Physiological Measurement
+    date: "2017-01-01"
+    icon: hero/trophy
+  - title: Prize for a poster on attractor reconstruction signal processing
+    awarder: King's College London
+    date: "2015-01-01"
+    icon: hero/trophy
+  - title: Prize for a poster on research into elastic stability theory
+    awarder: University of Oxford
+    date: "2010-01-01"
     icon: hero/trophy

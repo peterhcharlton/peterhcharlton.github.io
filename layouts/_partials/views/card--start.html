@@ -1,0 +1,12 @@
+{{ $columns := .config.columns | default 2 }}
+{{ $len := .config.len | default 2 }}
+<div class="container px-8 mx-auto xl:px-5 py-5 {{ if eq $len 1 }}max-w-[500px] justify-center{{ else }}max-w-screen-lg{{ end }}">
+  {{ if eq $columns 3 }}
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+  {{ else if eq $columns 4 }}
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+  {{ else if eq $columns 1 }}
+  <div class="grid grid-cols-1 gap-6">
+  {{ else }}
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+  {{ end }}
