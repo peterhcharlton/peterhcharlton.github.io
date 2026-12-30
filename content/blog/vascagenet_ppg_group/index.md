@@ -31,11 +31,11 @@ categories:
 
 Vascular ageing is a natural process by which the function and structure of blood vessels degrade over time. It can manifest as elevated blood pressure, increased arterial stiffness, and atherosclerosis. Current approaches to assess vascular age have been found to be predictive of cardiovascular morbidity and mortality, but are often not convenient enough for widespread use.
 
-This group of European researchers is investigating the use of photoplethysmography to assess vascular age. Photoplethysmography is a non-invasive optical technique for measuring the arterial pulse wave, providing information on the state of the heart and blood vessels. The group is part of the wider [VascAgeNet network](https://vascagenet.eu/). 
+This group of European researchers was investigating the use of photoplethysmography to assess vascular age. Photoplethysmography is a non-invasive optical technique for measuring the arterial pulse wave, providing information on the state of the heart and blood vessels. The group was part of the wider [VascAgeNet network](https://vascagenet.eu/). 
 
-## Work to date
+## Work
 
-The group have co-authored several publications:
+The group co-authored several publications:
 
 ### Group papers
 
